@@ -1,39 +1,44 @@
-let input = document.getElementById('inputbox');
-let buttons = document.querySelectorAll('button');
+let inputBox = document.getElementById("inputbox");
+let buttons = document.querySelectorAll("button");
 
-let string = "";
+let calculation = "";
 
-let arr = Array.from(buttons);
+let btnArray = Array.from(buttons);
 
-arr.forEach(button => {
-    button.addEventListener('click', (e) => {
+btnArray.forEach(function (button) {
 
-        let value = e.target.innerHTML;
+    button.addEventListener("click", function (e) {
 
-        if (value === '=') {
+        let btnValue = e.target.innerText;
+
+        if (btnValue === "=") {
+
             try {
-                string = eval(string);
-                input.value = string;
-            } catch (error) {
-                input.value = "Error";
-                string = "";
+                calculation = eval(calculation);
+                inputBox.value = calculation;
             }
+            catch {
+                inputBox.value = "Error";
+                calculation = "";
+            }
+
         }
 
-        else if (value === 'AC') {
-            string = "";
-            input.value = string;
+        else if (btnValue === "AC") {
+            calculation = "";
+            inputBox.value = "";
         }
 
-        else if (e.target.innerHTML == 'DEL') {
-            string = string.substring(0, string.length-1);
-            input.value = string;    // 
-        } 
+        else if (btnValue === "DEL") {
+            calculation = calculation.slice(0, -1);
+            inputBox.value = calculation;
+        }
 
         else {
-            string += value;
-            input.value = string;
+            calculation += btnValue;
+            inputBox.value = calculation;
         }
 
     });
+
 });
